@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Tech Summit</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0c1e33;
+    color: white;
+    text-align: center;
+}
+
+/* WELCOME SCREEN */
+#welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #102b4e, #2474a8);
+}
+
+#welcome h1 {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+#welcome p {
+    font-size: 17px;
+    color: #d6eaff;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    background: #38a5df;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #1976b5;
+}
+
+/* MAIN LOBBY */
+#lobby {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+#lobby h1 {
+    font-size: 35px;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.tab {
+    background: #193b5d;
+    padding: 25px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid #315b7c;
+}
+
+.tab:hover {
+    background: #28618e;
+    transform: translateY(-3px);
+}
+
+/* CONTENT SECTIONS */
+.section {
+    display: none;
+    padding: 30px 20px;
+    max-width: 750px;
+    margin: 30px auto;
+    background: #193b5d;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+.section h2 {
+    color: #64c8ff;
+}
+
+.section ul {
+    display: inline-block;
+    text-align: left;
+}
+
+.back {
+    background: #555;
+}
+
+@media (max-width: 450px) {
+    .tabs {
+        grid-template-columns: 1fr;
+    }
+
+    #welcome h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+<div id="welcome">
+    <h1>WELCOME!</h1>
+    <h2>CAMPUS TECH SUMMIT</h2>
+    <p>Your gateway to technology and innovation.</p>
+    <button onclick="enterWebsite()">ENTER WEBSITE</button>
+</div>
+
+<!-- MAIN LOBBY -->
+<div id="lobby">
+
+    <h1>MAIN LOBBY</h1>
+    <p>Welcome! Choose a section below.</p>
+
+    <div class="tabs">
+
+        <div class="tab" onclick="showSection('about')">
+            <h2>01</h2>
+            <h3>ABOUT US</h3>
+            <p>Learn about our organization</p>
+        </div>
+
+        <div class="tab" onclick="showSection('schedule')">
+            <h2>02</h2>
+            <h3>EVENT SCHEDULE</h3>
+            <p>See the event activities</p>
+        </div>
+
+        <div class="tab" onclick="showSection('workshops')">
+            <h2>03</h2>
+            <h3>WORKSHOPS</h3>
+            <p>Explore workshop topics</p>
+        </div>
+
+        <div class="tab" onclick="showSection('speakers')">
+            <h2>04</h2>
+            <h3>SPEAKERS</h3>
+            <p>Meet our guest speakers</p>
+        </div>
+
+        <div class="tab" onclick="showSection('promotions')">
+            <h2>05</h2>
+            <h3>PROMOTIONS</h3>
+            <p>View posters and media</p>
+        </div>
+
+        <div class="tab" onclick="showSection('registration')">
+            <h2>06</h2>
+            <h3>REGISTRATION</h3>
+            <p>Sign up for the event</p>
+        </div>
+
+    </div>
+
+    <!-- ABOUT US -->
+    <div id="about" class="section">
+        <h2>ABOUT OUR ORGANIZATION</h2>
+        <p>Welcome to our student-led IT organization!</p>
+        <p>Our goal is to promote technology, creativity,
+        learning, and teamwork among students.</p>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div id="schedule" class="section">
+        <h2>EVENT SCHEDULE</h2>
+        <ul>
+            <li>8:00 AM - Opening Ceremony</li>
+            <li>9:00 AM - Introduction to Technology</li>
+            <li>10:00 AM - Computer Workshop</li>
+            <li>1:00 PM - Guest Speaker</li>
+            <li>3:00 PM - Closing Ceremony</li>
+        </ul>
+    </div>
+
+    <!-- WORKSHOPS -->
+    <div id="workshops" class="section">
+        <h2>WORKSHOP TRACKS</h2>
+        <ul>
+            <li>Web Development</li>
+            <li>Programming</li>
+            <li>Cybersecurity</li>
+            <li>Artificial Intelligence</li>
+            <li>Computer Troubleshooting</li>
+        </ul>
+    </div>
+
+    <!-- SPEAKERS -->
+    <div id="speakers" class="section">
+        <h2>OUR GUEST SPEAKERS</h2>
+        <p>Meet our special guests and technology experts!</p>
+        <p>Speaker information and pictures will be added here.</p>
+    </div>
+
+    <!-- PROMOTIONS -->
+    <div id="promotions" class="section">
+        <h2>EVENT PROMOTIONS</h2>
+        <p>Check out our event posters, banners, and promotional materials!</p>
+    </div>
+
+    <!-- REGISTRATION -->
+    <div id="registration" class="section">
+        <h2>EVENT REGISTRATION</h2>
+
+        <form onsubmit="register(event)">
+            <p><input type="text" placeholder="Full Name" required></p>
+            <p><input type="email" placeholder="Email Address" required></p>
+            <p><input type="text" placeholder="Course / Year Level" required></p>
+
+            <p>
+                <select required>
+                    <option value="">Choose a Workshop</option>
+                    <option>Web Development</option>
+                    <option>Programming</option>
+                    <option>Cybersecurity</option>
+                    <option>Artificial Intelligence</option>
+                </select>
+            </p>
+
+            <button type="submit">REGISTER NOW</button>
+        </form>
+    </div>
+
+    <button class="back" onclick="goHome()">BACK TO LOBBY</button>
+
+</div>
+
+<script>
+
+// ENTER WEBSITE
+function enterWebsite() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("lobby").style.display = "block";
+}
+
+// OPEN A SECTION
+function showSection(sectionName) {
+
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    document.getElementById(sectionName).style.display = "block";
+
+    document.querySelector(".tabs").style.display = "none";
+    document.querySelector("#lobby > h1").style.display = "none";
+    document.querySelector("#lobby > p").style.display = "none";
+}
+
+// RETURN TO LOBBY
+function goHome() {
+
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    document.querySelector(".tabs").style.display = "grid";
+    document.querySelector("#lobby > h1").style.display = "block";
+    document.querySelector("#lobby > p").style.display = "block";
+}
+
+// REGISTRATION MESSAGE
+function register(event) {
+    event.preventDefault();
+    alert("Thank you for registering!");
+}
+
+</script>
+
+</body>
+</html>
