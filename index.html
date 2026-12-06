@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +23,13 @@ body {
     background: #f4f4f4;
     color: #222;
 }
+
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+}
+
 
 /* WELCOME SCREEN */
 
@@ -52,12 +60,6 @@ body {
     font-size: 17px;
 }
 
-button {
-    cursor: pointer;
-    border: none;
-    font-size: 15px;
-}
-
 .enter-btn {
     background: #ffcc43;
     padding: 15px 35px;
@@ -69,11 +71,13 @@ button {
     background: #e5ad20;
 }
 
+
 /* MAIN WEBSITE */
 
 #website {
     display: none;
 }
+
 
 /* HEADER */
 
@@ -130,6 +134,7 @@ button {
     background: #e5ad20;
 }
 
+
 /* NAVIGATION BAR */
 
 .navbar {
@@ -154,40 +159,6 @@ button {
     border-bottom: 3px solid #ffcc43;
 }
 
-/* ANNOUNCEMENT BAR */
-
-.announcement {
-    background: white;
-    padding: 12px 10%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-}
-
-.announcement strong {
-    background: #ffcc43;
-    padding: 12px;
-}
-
-.announcement span {
-    color: #777;
-}
-
-/* SEARCH BAR */
-
-.search-area {
-    padding: 15px 10%;
-    background: #f4f4f4;
-}
-
-.search-area input {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    background: #eaeaea;
-    font-size: 14px;
-}
 
 /* PROMOTIONAL LOBBY */
 
@@ -221,10 +192,14 @@ button {
     width: 100%;
     height: 100%;
     position: relative;
+
     background:
-        linear-gradient(rgba(0, 65, 130, 0.55),
-                        rgba(0, 65, 130, 0.55)),
+        linear-gradient(
+            rgba(0, 65, 130, 0.55),
+            rgba(0, 65, 130, 0.55)
+        ),
         url('images/campus.jpg') center/cover;
+
     align-items: center;
     justify-content: center;
     animation: fade 0.7s;
@@ -238,10 +213,12 @@ button {
     from {
         opacity: 0.5;
     }
+
     to {
         opacity: 1;
     }
 }
+
 
 /* PROMOTIONAL POSTER */
 
@@ -278,6 +255,7 @@ button {
     line-height: 1.6;
 }
 
+
 /* SLIDESHOW ARROWS */
 
 .slide-arrow {
@@ -303,6 +281,7 @@ button {
 .next {
     right: 25px;
 }
+
 
 /* SLIDESHOW DOTS */
 
@@ -331,6 +310,7 @@ button {
     border-radius: 10px;
 }
 
+
 /* CONTENT SECTIONS */
 
 .content {
@@ -358,6 +338,7 @@ button {
     margin-bottom: 15px;
 }
 
+
 /* TOPIC CARDS */
 
 .topic-grid {
@@ -384,6 +365,7 @@ button {
     font-weight: bold;
 }
 
+
 /* SCHEDULE TABLE */
 
 table {
@@ -409,6 +391,7 @@ tr:hover {
     background: #fff9e9;
 }
 
+
 /* REGISTRATION */
 
 .registration {
@@ -431,6 +414,7 @@ tr:hover {
     margin-top: 10px;
 }
 
+
 /* FOOTER */
 
 footer {
@@ -441,6 +425,7 @@ footer {
     font-size: 13px;
     line-height: 2;
 }
+
 
 /* MOBILE RESPONSIVENESS */
 
@@ -503,16 +488,14 @@ footer {
         padding: 9px;
     }
 
-    .announcement {
-        padding: 10px;
-    }
-
 }
 
 </style>
 </head>
 
+
 <body>
+
 
 <!-- ================================= -->
 <!-- WELCOME SCREEN -->
@@ -524,7 +507,9 @@ footer {
 
     <h2>CAMPUS IT ORGANIZATION</h2>
 
-    <p>Your gateway to technology, innovation, and learning.</p>
+    <p>
+        Your gateway to technology, innovation, and learning.
+    </p>
 
     <button class="enter-btn" onclick="enterWebsite()">
         ENTER WEBSITE
@@ -586,29 +571,6 @@ footer {
         </button>
 
     </nav>
-
-
-    <!-- ANNOUNCEMENTS -->
-
-    <div class="announcement">
-
-        <strong>ANNOUNCEMENTS</strong>
-
-        <span>
-            Welcome to our Campus IT Organization and Tech Summit!
-        </span>
-
-    </div>
-
-
-    <!-- SEARCH BAR -->
-
-    <div class="search-area">
-
-        <input type="text"
-            placeholder="Looking for something?">
-
-    </div>
 
 
     <!-- ================================= -->
@@ -932,9 +894,7 @@ footer {
 
             <tr>
                 <td>8:00 AM</td>
-
                 <td>Opening Ceremony</td>
-
                 <td>
                     Welcome remarks and introduction to the event.
                 </td>
@@ -943,9 +903,7 @@ footer {
 
             <tr>
                 <td>9:00 AM</td>
-
                 <td>Web Development</td>
-
                 <td>
                     Introduction to creating and designing websites.
                 </td>
@@ -954,9 +912,7 @@ footer {
 
             <tr>
                 <td>10:00 AM</td>
-
                 <td>Cybersecurity Session</td>
-
                 <td>
                     Understanding online safety and data protection.
                 </td>
@@ -965,9 +921,7 @@ footer {
 
             <tr>
                 <td>11:00 AM</td>
-
                 <td>Artificial Intelligence</td>
-
                 <td>
                     Discovering AI and its practical applications.
                 </td>
@@ -976,9 +930,7 @@ footer {
 
             <tr>
                 <td>1:00 PM</td>
-
                 <td>Programming Workshop</td>
-
                 <td>
                     Learning basic programming and problem-solving.
                 </td>
@@ -987,9 +939,7 @@ footer {
 
             <tr>
                 <td>2:00 PM</td>
-
                 <td>Guest Speaker Session</td>
-
                 <td>
                     Insights and experiences from IT professionals.
                 </td>
@@ -998,9 +948,7 @@ footer {
 
             <tr>
                 <td>3:00 PM</td>
-
                 <td>Closing Ceremony</td>
-
                 <td>
                     Final remarks and appreciation for participants.
                 </td>
@@ -1153,8 +1101,6 @@ function goToLobby(clickedButton) {
     clickedButton.classList.add("active");
 
 
-    // Return to top
-
     window.scrollTo(0, 0);
 
 }
@@ -1196,7 +1142,7 @@ function showSection(sectionName, clickedButton) {
     });
 
 
-    // Highlight selected navigation tab
+    // Highlight selected tab if available
 
     if (clickedButton) {
 
@@ -1232,7 +1178,6 @@ function displaySlide(index) {
         slideIndex = 0;
 
     }
-
 
     if (index < 0) {
 
@@ -1306,6 +1251,7 @@ function register(event) {
     alert("Thank you! Your registration has been submitted.");
 
 }
+
 
 </script>
 
