@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Campus IT Organization | Tech Summit</title>
 
 <style>
+
+/* GENERAL SETTINGS */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -39,6 +43,10 @@ body {
     margin-bottom: 15px;
 }
 
+#welcome h2 {
+    margin-bottom: 12px;
+}
+
 #welcome p {
     margin-bottom: 25px;
     font-size: 17px;
@@ -67,7 +75,7 @@ button {
     display: none;
 }
 
-/* TOP HEADER */
+/* HEADER */
 
 .header {
     background: white;
@@ -181,7 +189,7 @@ button {
     font-size: 14px;
 }
 
-/* PROMOTIONAL SECTION */
+/* PROMOTIONAL LOBBY */
 
 .promo-title {
     background: black;
@@ -194,61 +202,133 @@ button {
     font-variant: small-caps;
 }
 
-.promo-container {
-    background: white;
-    padding: 40px 10%;
-    text-align: center;
+.promo-section {
+    width: 100%;
+    position: relative;
+    background: #07539a;
+    overflow: hidden;
 }
 
-.promo-grid {
-    max-width: 950px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-}
-
-.promo-card {
-    min-height: 190px;
-    background: linear-gradient(135deg, #102c45, #27668b);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+.promo-slider {
+    width: 100%;
+    height: 580px;
     position: relative;
     overflow: hidden;
 }
 
-.promo-card:nth-child(2),
-.promo-card:nth-child(5) {
-    background: linear-gradient(135deg, #b48b26, #e9c65c);
-    color: #171717;
+.promo-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background:
+        linear-gradient(rgba(0, 65, 130, 0.55),
+                        rgba(0, 65, 130, 0.55)),
+        url('images/campus.jpg') center/cover;
+    align-items: center;
+    justify-content: center;
+    animation: fade 0.7s;
 }
 
-.promo-card:nth-child(3),
-.promo-card:nth-child(4) {
-    background: linear-gradient(135deg, #252525, #555);
+.promo-slide.active {
+    display: flex;
 }
 
-.promo-card h2 {
+@keyframes fade {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* PROMOTIONAL POSTER */
+
+.poster {
+    height: 94%;
+    width: 42%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+.poster img {
+    width: 100%;
+    height: 65%;
+    object-fit: contain;
+}
+
+.poster h1 {
+    font-size: 35px;
+    color: #064b9b;
+    margin: 15px 0;
     font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 10px;
 }
 
-.promo-card p {
-    font-size: 13px;
-    line-height: 1.5;
+.poster p {
+    color: #222;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
-.more-btn {
-    margin-top: 25px;
-    padding: 13px 45px;
-    background: #ffcc43;
-    font-weight: bold;
-    border-radius: 3px;
+/* SLIDESHOW ARROWS */
+
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.15);
+    color: white;
+    font-size: 35px;
+    padding: 10px 18px;
+    border-radius: 5px;
+    z-index: 5;
+}
+
+.slide-arrow:hover {
+    background: rgba(0,0,0,0.5);
+}
+
+.prev {
+    left: 25px;
+}
+
+.next {
+    right: 25px;
+}
+
+/* SLIDESHOW DOTS */
+
+.slide-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 5;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #bbb;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.dot.active {
+    background: white;
+    width: 28px;
+    border-radius: 10px;
 }
 
 /* CONTENT SECTIONS */
@@ -359,9 +439,10 @@ footer {
     padding: 25px;
     text-align: center;
     font-size: 13px;
+    line-height: 2;
 }
 
-/* MOBILE DESIGN */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 700px) {
 
@@ -375,8 +456,35 @@ footer {
         font-size: 12px;
     }
 
-    .promo-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .promo-slider {
+        height: 420px;
+    }
+
+    .poster {
+        width: 75%;
+        height: 85%;
+        padding: 15px;
+    }
+
+    .poster h1 {
+        font-size: 23px;
+    }
+
+    .poster p {
+        font-size: 12px;
+    }
+
+    .slide-arrow {
+        font-size: 22px;
+        padding: 7px 11px;
+    }
+
+    .prev {
+        left: 5px;
+    }
+
+    .next {
+        right: 5px;
     }
 
     .topic-grid {
@@ -398,6 +506,7 @@ footer {
     .announcement {
         padding: 10px;
     }
+
 }
 
 </style>
@@ -405,7 +514,9 @@ footer {
 
 <body>
 
+<!-- ================================= -->
 <!-- WELCOME SCREEN -->
+<!-- ================================= -->
 
 <div id="welcome">
 
@@ -422,9 +533,12 @@ footer {
 </div>
 
 
+<!-- ================================= -->
 <!-- MAIN WEBSITE -->
+<!-- ================================= -->
 
 <div id="website">
+
 
     <!-- HEADER -->
 
@@ -441,18 +555,25 @@ footer {
 
         </div>
 
-        <button class="register-btn" onclick="showSection('registration')">
+        <button class="register-btn"
+            onclick="showSection('registration')">
+
             REGISTER
+
         </button>
 
     </header>
 
 
-    <!-- NAVIGATION -->
+    <!-- NAVIGATION BAR -->
 
     <nav class="navbar">
 
-        <button class="active" onclick="showSection('about', this)">
+        <button class="active" onclick="goToLobby(this)">
+            HOME
+        </button>
+
+        <button onclick="showSection('about', this)">
             ABOUT US
         </button>
 
@@ -480,70 +601,142 @@ footer {
     </div>
 
 
-    <!-- SEARCH -->
+    <!-- SEARCH BAR -->
 
     <div class="search-area">
 
-        <input type="text" placeholder="Looking for something?">
+        <input type="text"
+            placeholder="Looking for something?">
 
     </div>
 
 
-    <!-- LOBBY PROMOTIONS -->
+    <!-- ================================= -->
+    <!-- PROMOTIONAL LOBBY -->
+    <!-- ================================= -->
 
     <div id="lobby">
 
         <div class="promo-title">
-            Campus Tech Summit Promotions
+            CAMPUS IT ORGANIZATION | LATEST PROMOTIONS
         </div>
 
-        <div class="promo-container">
+        <div class="promo-section">
 
-            <div class="promo-grid">
+            <div class="promo-slider">
 
-                <div class="promo-card">
-                    <h2>TECH SUMMIT</h2>
-                    <p>Discover the future of technology and innovation.</p>
+
+                <!-- PROMOTION 1 -->
+
+                <div class="promo-slide active">
+
+                    <div class="poster">
+
+                        <img src="images/promo1.jpg"
+                            alt="Campus Tech Summit Poster">
+
+                        <h1>CAMPUS TECH SUMMIT</h1>
+
+                        <p>
+                            Discover technology, creativity,
+                            and innovation. Join us and explore
+                            the future of the digital world!
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="promo-card">
-                    <h2>LEARN</h2>
-                    <p>Gain knowledge from technology experts.</p>
+
+                <!-- PROMOTION 2 -->
+
+                <div class="promo-slide">
+
+                    <div class="poster">
+
+                        <img src="images/promo2.jpg"
+                            alt="Technology Workshop Poster">
+
+                        <h1>LEARN NEW SKILLS!</h1>
+
+                        <p>
+                            Join our interactive workshops
+                            and learn about programming,
+                            web development, and cybersecurity.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="promo-card">
-                    <h2>INNOVATE</h2>
-                    <p>Explore new ideas and modern technologies.</p>
+
+                <!-- PROMOTION 3 -->
+
+                <div class="promo-slide">
+
+                    <div class="poster">
+
+                        <img src="images/promo3.jpg"
+                            alt="Event Announcement Poster">
+
+                        <h1>BE PART OF THE FUTURE</h1>
+
+                        <p>
+                            Meet fellow students, discover
+                            new technologies, and connect
+                            with inspiring IT professionals.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="promo-card">
-                    <h2>CONNECT</h2>
-                    <p>Meet students who share your passion for IT.</p>
-                </div>
 
-                <div class="promo-card">
-                    <h2>WORKSHOPS</h2>
-                    <p>Experience hands-on technology activities.</p>
-                </div>
+                <!-- PREVIOUS BUTTON -->
 
-                <div class="promo-card">
-                    <h2>JOIN US!</h2>
-                    <p>Be part of our exciting technology event.</p>
+                <button class="slide-arrow prev"
+                    onclick="changeSlide(-1)">
+
+                    &#10094;
+
+                </button>
+
+
+                <!-- NEXT BUTTON -->
+
+                <button class="slide-arrow next"
+                    onclick="changeSlide(1)">
+
+                    &#10095;
+
+                </button>
+
+
+                <!-- SLIDESHOW DOTS -->
+
+                <div class="slide-dots">
+
+                    <span class="dot active"
+                        onclick="currentSlide(0)"></span>
+
+                    <span class="dot"
+                        onclick="currentSlide(1)"></span>
+
+                    <span class="dot"
+                        onclick="currentSlide(2)"></span>
+
                 </div>
 
             </div>
-
-            <button class="more-btn"
-                onclick="showSection('topics')">
-                EXPLORE TOPICS →
-            </button>
 
         </div>
 
     </div>
 
 
+    <!-- ================================= -->
     <!-- ABOUT US -->
+    <!-- ================================= -->
 
     <section id="about" class="content">
 
@@ -553,10 +746,12 @@ footer {
 
         <p>
             Welcome to the Campus IT Organization!
-            We are a student-led organization dedicated to
-            promoting technology, innovation, creativity,
+
+            We are a student-led organization dedicated
+            to promoting technology, innovation, creativity,
             and collaboration among students.
         </p>
+
 
         <h2>Our Mission</h2>
 
@@ -565,6 +760,7 @@ footer {
             their technological knowledge and skills through
             educational activities, workshops, and events.
         </p>
+
 
         <h2>Our Vision</h2>
 
@@ -576,7 +772,9 @@ footer {
     </section>
 
 
+    <!-- ================================= -->
     <!-- TOPICS -->
+    <!-- ================================= -->
 
     <section id="topics" class="content">
 
@@ -587,7 +785,11 @@ footer {
             during our Campus Tech Summit.
         </p>
 
+
         <div class="topic-grid">
+
+
+            <!-- TOPIC 1 -->
 
             <div class="topic-card">
 
@@ -606,6 +808,8 @@ footer {
             </div>
 
 
+            <!-- TOPIC 2 -->
+
             <div class="topic-card">
 
                 <h2>02. Cybersecurity</h2>
@@ -623,6 +827,8 @@ footer {
             </div>
 
 
+            <!-- TOPIC 3 -->
+
             <div class="topic-card">
 
                 <h2>03. Artificial Intelligence</h2>
@@ -638,6 +844,8 @@ footer {
 
             </div>
 
+
+            <!-- TOPIC 4 -->
 
             <div class="topic-card">
 
@@ -656,6 +864,8 @@ footer {
             </div>
 
 
+            <!-- TOPIC 5 -->
+
             <div class="topic-card">
 
                 <h2>05. Computer Troubleshooting</h2>
@@ -673,6 +883,8 @@ footer {
             </div>
 
 
+            <!-- TOPIC 6 -->
+
             <div class="topic-card">
 
                 <h2>06. Emerging Technologies</h2>
@@ -689,12 +901,15 @@ footer {
 
             </div>
 
+
         </div>
 
     </section>
 
 
+    <!-- ================================= -->
     <!-- SCHEDULE -->
+    <!-- ================================= -->
 
     <section id="schedule" class="content">
 
@@ -705,6 +920,7 @@ footer {
             prepared for our Campus Tech Summit.
         </p>
 
+
         <table>
 
             <tr>
@@ -713,46 +929,81 @@ footer {
                 <th>DESCRIPTION</th>
             </tr>
 
+
             <tr>
                 <td>8:00 AM</td>
+
                 <td>Opening Ceremony</td>
-                <td>Welcome remarks and introduction to the event.</td>
+
+                <td>
+                    Welcome remarks and introduction to the event.
+                </td>
             </tr>
+
 
             <tr>
                 <td>9:00 AM</td>
+
                 <td>Web Development</td>
-                <td>Introduction to creating and designing websites.</td>
+
+                <td>
+                    Introduction to creating and designing websites.
+                </td>
             </tr>
+
 
             <tr>
                 <td>10:00 AM</td>
+
                 <td>Cybersecurity Session</td>
-                <td>Understanding online safety and data protection.</td>
+
+                <td>
+                    Understanding online safety and data protection.
+                </td>
             </tr>
+
 
             <tr>
                 <td>11:00 AM</td>
+
                 <td>Artificial Intelligence</td>
-                <td>Discovering AI and its practical applications.</td>
+
+                <td>
+                    Discovering AI and its practical applications.
+                </td>
             </tr>
+
 
             <tr>
                 <td>1:00 PM</td>
+
                 <td>Programming Workshop</td>
-                <td>Learning basic programming and problem-solving.</td>
+
+                <td>
+                    Learning basic programming and problem-solving.
+                </td>
             </tr>
+
 
             <tr>
                 <td>2:00 PM</td>
+
                 <td>Guest Speaker Session</td>
-                <td>Insights and experiences from IT professionals.</td>
+
+                <td>
+                    Insights and experiences from IT professionals.
+                </td>
             </tr>
+
 
             <tr>
                 <td>3:00 PM</td>
+
                 <td>Closing Ceremony</td>
-                <td>Final remarks and appreciation for participants.</td>
+
+                <td>
+                    Final remarks and appreciation for participants.
+                </td>
             </tr>
 
         </table>
@@ -760,7 +1011,9 @@ footer {
     </section>
 
 
+    <!-- ================================= -->
     <!-- REGISTRATION -->
+    <!-- ================================= -->
 
     <section id="registration" class="content">
 
@@ -773,31 +1026,50 @@ footer {
                 Fill out the form below!
             </p>
 
+
             <form onsubmit="register(event)">
 
                 <input type="text"
-                    placeholder="Full Name" required>
+                    placeholder="Full Name"
+                    required>
 
                 <input type="text"
-                    placeholder="Student ID" required>
+                    placeholder="Student ID"
+                    required>
 
                 <input type="email"
-                    placeholder="Email Address" required>
+                    placeholder="Email Address"
+                    required>
 
                 <input type="text"
-                    placeholder="Course / Year Level" required>
+                    placeholder="Course / Year Level"
+                    required>
+
 
                 <select required>
-                    <option value="">Select Your Preferred Topic</option>
+
+                    <option value="">
+                        Select Your Preferred Topic
+                    </option>
+
                     <option>Web Development</option>
+
                     <option>Cybersecurity</option>
+
                     <option>Artificial Intelligence</option>
+
                     <option>Programming</option>
+
                     <option>Computer Troubleshooting</option>
+
                     <option>Emerging Technologies</option>
+
                 </select>
 
-                <button type="submit">SUBMIT REGISTRATION</button>
+
+                <button type="submit">
+                    SUBMIT REGISTRATION
+                </button>
 
             </form>
 
@@ -806,7 +1078,9 @@ footer {
     </section>
 
 
+    <!-- ================================= -->
     <!-- FOOTER -->
+    <!-- ================================= -->
 
     <footer>
 
@@ -814,24 +1088,74 @@ footer {
 
         <p>Learn • Innovate • Connect</p>
 
-        <p>© 2026 Campus Tech Summit. All Rights Reserved.</p>
+        <p>
+            © 2026 Campus Tech Summit.
+            All Rights Reserved.
+        </p>
 
     </footer>
+
 
 </div>
 
 
+<!-- ================================= -->
 <!-- JAVASCRIPT -->
+<!-- ================================= -->
 
 <script>
 
-// ENTER THE WEBSITE
+
+// ENTER WEBSITE
 
 function enterWebsite() {
 
     document.getElementById("welcome").style.display = "none";
 
     document.getElementById("website").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// RETURN TO LOBBY
+
+function goToLobby(clickedButton) {
+
+    // Hide all content sections
+
+    let sections = document.querySelectorAll(".content");
+
+    sections.forEach(function(section) {
+
+        section.style.display = "none";
+
+    });
+
+
+    // Show promotional lobby
+
+    document.getElementById("lobby").style.display = "block";
+
+
+    // Update navigation buttons
+
+    let buttons = document.querySelectorAll(".navbar button");
+
+    buttons.forEach(function(button) {
+
+        button.classList.remove("active");
+
+    });
+
+
+    clickedButton.classList.add("active");
+
+
+    // Return to top
+
+    window.scrollTo(0, 0);
 
 }
 
@@ -845,43 +1169,135 @@ function showSection(sectionName, clickedButton) {
     let sections = document.querySelectorAll(".content");
 
     sections.forEach(function(section) {
+
         section.style.display = "none";
+
     });
+
 
     // Hide promotional lobby
 
     document.getElementById("lobby").style.display = "none";
 
+
     // Show selected section
 
     document.getElementById(sectionName).style.display = "block";
+
 
     // Update navigation buttons
 
     let buttons = document.querySelectorAll(".navbar button");
 
     buttons.forEach(function(button) {
+
         button.classList.remove("active");
+
     });
 
+
+    // Highlight selected navigation tab
+
     if (clickedButton) {
+
         clickedButton.classList.add("active");
+
     }
 
-    // Remove active tab when registration is opened
-
-    if (sectionName === "registration") {
-        buttons.forEach(function(button) {
-            button.classList.remove("active");
-        });
-    }
 
     window.scrollTo(0, 0);
 
 }
 
 
-// REGISTRATION MESSAGE
+
+// =================================
+// PROMOTIONAL SLIDESHOW
+// =================================
+
+let slideIndex = 0;
+
+
+// DISPLAY SLIDE
+
+function displaySlide(index) {
+
+    let slides = document.querySelectorAll(".promo-slide");
+
+    let dots = document.querySelectorAll(".dot");
+
+
+    if (index >= slides.length) {
+
+        slideIndex = 0;
+
+    }
+
+
+    if (index < 0) {
+
+        slideIndex = slides.length - 1;
+
+    }
+
+
+    slides.forEach(function(slide) {
+
+        slide.classList.remove("active");
+
+    });
+
+
+    dots.forEach(function(dot) {
+
+        dot.classList.remove("active");
+
+    });
+
+
+    slides[slideIndex].classList.add("active");
+
+    dots[slideIndex].classList.add("active");
+
+}
+
+
+// NEXT AND PREVIOUS BUTTONS
+
+function changeSlide(direction) {
+
+    slideIndex += direction;
+
+    displaySlide(slideIndex);
+
+}
+
+
+// CLICK DOTS
+
+function currentSlide(index) {
+
+    slideIndex = index;
+
+    displaySlide(slideIndex);
+
+}
+
+
+// AUTOMATIC SLIDESHOW EVERY 5 SECONDS
+
+setInterval(function() {
+
+    slideIndex++;
+
+    displaySlide(slideIndex);
+
+}, 5000);
+
+
+// =================================
+// REGISTRATION
+// =================================
 
 function register(event) {
 
